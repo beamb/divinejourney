@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# TODO: replace the placeholder domain with the real custom domain
+Sitemap: https://divinejourney.example/sitemap.xml

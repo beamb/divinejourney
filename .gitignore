@@ -1,0 +1,29 @@
+# OS / Finder
+.DS_Store
+Thumbs.db
+
+# Editors & IDEs
+.vscode/
+.idea/
+*.swp
+
+# Python tooling used to regenerate image assets (tools/prepare-assets.py)
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Local scratch / analysis files
+.scratch/
+
+# Node (if tooling is added later)
+node_modules/
+package-lock.json
+
+# Logs & secrets
+*.log
+.env
+.env.*
+
+# Build output (if a bundler is added later)
+dist/
