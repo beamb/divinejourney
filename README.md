@@ -53,13 +53,21 @@ in the repo root).
 **Custom domain: `divinejourney.gm`** — canonical/OG/JSON-LD URLs, `robots.txt`
 and `sitemap.xml` already use `https://divinejourney.gm/`, and a `CNAME` file
 in the repo root tells GitHub Pages to serve that domain. To finish connecting:
-1. At your `.gm` registrar, point the domain at GitHub Pages: an `ALIAS`/`ANAME`
-   (or CNAME flattening) to `<github-username>.github.io`, or A records to
-   GitHub Pages' IPs (185.199.108.153, 185.199.109.153, 185.199.110.153,
-   185.199.111.153). Add a `www` CNAME to `<github-username>.github.io` if you
-   want the www variant too.
+
+**DNS — records only, no nameserver change needed.** The zone is already hosted
+at the registrar (nameservers `ns01/ns02/ns03.trademarkarea.com`), so just edit
+records in the registrar's DNS panel:
+- Apex `divinejourney.gm`: four **A records** → GitHub Pages IPs
+  `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+  (or one `ALIAS`/`ANAME` → `beamb.github.io` if the panel supports apex ALIAS —
+  never a CNAME at the apex). Remove any old WIX records if present.
+- Optional `www`: **CNAME** → `beamb.github.io`.
+- Set TTL to 300–600 while switching so changes propagate quickly.
+- Verify: `dig +short A divinejourney.gm` / `dig +short CNAME www.divinejourney.gm`.
+  Existing MX (none) and mail via Gmail are unaffected.
+
 2. In the GitHub repo: Settings → Pages → Custom domain = `divinejourney.gm`
-   → tick "Enforce HTTPS".
+   → tick "Enforce HTTPS" (GitHub provisions the TLS cert once DNS resolves).
 3. After DNS propagates, verify https://divinejourney.gm/ and submit
    `https://divinejourney.gm/sitemap.xml` in Google Search Console.
 
