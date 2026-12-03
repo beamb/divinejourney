@@ -13,8 +13,11 @@
   'use strict';
 
   /* ---- Config ---------------------------------------------------------- */
+  /* Swap this one URL to change form provider (see README.md → "Choosing the
+   * form provider"). Only formsubmit.co gets the provider-specific fields. */
   var FORM_ENDPOINT = 'https://formsubmit.co/ajax/divinejourneyfa@gmail.com';
-  var RECIPIENT = 'divinejourneyfa@gmail.com';
+  var IS_FORMSUBMIT = FORM_ENDPOINT.indexOf('formsubmit.co') !== -1;
+  var RECIPIENT = 'divinejourneyfa@gmail.com'; // used by the mailto: fallback
   var SUBJECT = 'New inquiry — Divine Journey website';
 
   /* ---- Footer year ------------------------------------------------------ */
@@ -30,6 +33,12 @@
     if (!status) return;
     status.className = 'form__status is-visible form__status--' + kind;
     status.innerHTML = html;
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
   }
 
   function buildMailto(data) {
@@ -60,11 +69,15 @@
       if (form.querySelector('[name="_gotcha"]').value) return;
 
       var data = new FormData(form);
-      data.append('_subject', SUBJECT);
-      data.append('_template', 'table');
-      data.append('_captcha', 'false');
-      var email = (data.get('email') || '').toString().trim();
-      if (email) data.append('_replyto', email);
+      if (IS_FORMSUBMIT) {
+        data.append('_subject', SUBJECT);
+        data.append('_template', 'table');
+        // Captcha ON (FormSubmit default). Their docs recommend keeping it:
+        // disabling it triggers stricter bot rate-limiting on their side.
+        data.append('_captcha', 'true');
+        var email = (data.get('email') || '').toString().trim();
+        if (email) data.append('_replyto', email);
+      }
 
       submitBtn.disabled = true;
       submitBtn.textContent = 'Sending…';
@@ -85,18 +98,21 @@
             if (res.ok && (json.success === true || json.success === 'true')) {
               return { ok: true };
             }
-            throw new Error(json.error || 'Submission failed');
+            // Surface the server's own reason (e.g. "open through a web
+            // server" or "confirm your email") instead of a generic failure.
+            throw new Error(json.message || json.error || ('HTTP ' + res.status));
           });
         })
         .then(function () {
           form.reset();
           showStatus('ok', 'Thank you — your message has been sent. We will be in touch with you shortly.');
         })
-        .catch(function () {
+        .catch(function (err) {
+          var reason = err && err.message ? ' (' + escapeHtml(err.message) + ')' : '';
           var mailto = buildMailto(data);
           showStatus(
             'error',
-            'Your message could not be sent automatically. ' +
+            'Your message could not be sent automatically' + reason + '. ' +
             'Please <a href="' + mailto + '">email us directly</a> instead — ' +
             'we will reply as soon as we can.'
           );

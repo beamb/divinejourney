@@ -68,6 +68,63 @@ plain HTML `action="mailto:..."` covers the no-JavaScript case.
 Required fields: Last name, First name, Phone (marked with `*`). Email and
 Message are optional.
 
+Spam protection: FormSubmit's reCAPTCHA is **enabled** (`_captcha=true` in
+`js/main.js` — their default; their docs recommend keeping it on because
+disabling it triggers stricter bot rate-limiting). On top of that the form
+carries a honeypot field (`_gotcha`). Note: reCAPTCHA involves Google, so if
+a visible checkbox widget is ever added it sends visitor data to Google (US).
+
+### Troubleshooting "could not be sent automatically"
+
+- **Test over a web server, never by double-clicking `index.html`.**
+  FormSubmit rejects submissions from pages opened as local files
+  (`file://`) — it requires a real web-server `Referer` header. Locally:
+  `python3 -m http.server 8000`, then open `http://localhost:8000`.
+  Once deployed (e.g. GitHub Pages) this is automatic; the page also sets
+  `<meta name="referrer" content="origin">` so browsers always send one.
+- **One-time activation:** the first submission makes FormSubmit send a
+  confirmation link to divinejourneyfa@gmail.com — click it once. Until
+  then, submissions to this endpoint are rejected.
+- The status line under the button shows the server's own error message when
+  one is provided; if sending still fails, the form offers a `mailto:`
+  fallback (and the plain HTML `action="mailto:..."` covers no-JS).
+
+### Choosing the form provider (GDPR / EU hosting)
+
+The site currently posts to **FormSubmit** (free, no account, ~250
+submissions/month; submissions archived 30 days and retrievable via their API;
+no published compliance documentation; operator location undisclosed). For an
+EU/GDPR-conscious setup, the recommended drop-in replacement is:
+
+**Formward (formward.eu)** — hosted in Sweden with an all-EU/EEA sub-processor
+register, a published DPA (accepted in the dashboard), IP hashing,
+retention/disposal controls, consent records and export/erasure tools.
+Integration is identical to FormSubmit: create a form in their dashboard, set
+the notification email, accept the DPA, then point `FORM_ENDPOINT` in
+`js/main.js` at the endpoint they give you (the JS only adds FormSubmit-specific
+`_`-fields when the endpoint is formsubmit.co, so the swap is one line).
+Free tier covers low volume — check `formward.eu/plans` for the current limit.
+
+Runner-up: **nForms (nforms.eu)** — EU-only by architecture (Cloudflare EU
+Workers in Frankfurt, EU database/storage, zero cookies, no US routing),
+proof-of-work bot protection instead of CAPTCHA; integrates via one script tag
++ API key.
+
+The others, briefly: **Formhook** (EU-hosted, free 250/mo, but keeps submissions
+permanently on the free plan — weak on GDPR storage limitation; needs a per-form
+CORS allowlist entry for your domain) · **Formspark** (EEA storage in Ireland/
+Germany + DPA, single endpoint, but stores submissions in its dashboard) ·
+**Formbricks** (Germany, open source, DPA — but it is a survey platform that
+needs an SDK embed, not a drop-in contact-form endpoint) · **Tripetto**
+(Netherlands; SDK/iframe based, paid SDK from €325/mo — overkill here).
+
+Account requirements: **FormSubmit needs no account** (just the one-time
+confirmation email). **Formward and nForms both require a free account** (no
+credit card on the free tier) — Formward: email login to the dashboard, free
+50 submissions/month; nForms: sign up with **Google or GitHub only** at
+nforms.eu/login, free 100 submissions/month. The account is what gives you the
+per-form endpoint/API key and the dashboard where submissions are collected.
+
 ## SEO / GEO included (without going overboard)
 
 - Semantic landmarks, one `h1`, labelled form fields, alt text, skip link.
@@ -81,4 +138,7 @@ Message are optional.
 
 Hero photo: "Makasutu Forest, The Gambia" by Mark Hodson Photos, licensed
 [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) via Wikimedia
-Commons — see `assets/CREDITS.md`.
+Commons (license machine-verified at import, 2017). CC BY 2.0 permits
+commercial use; we comply by giving credit + a license link in the site
+footer (required by the license) and by noting the downscaling — see
+`assets/CREDITS.md`.

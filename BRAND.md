@@ -62,7 +62,7 @@ CSS variables: `--font-serif`, `--font-sans`.
 
 | File                        | Use                                             |
 |-----------------------------|-------------------------------------------------|
-| `logo.png` / `logo.webp`    | Full lockup, navy on transparent — light backgrounds (contact section). |
+| `logo.png` / `logo.webp`    | Full lockup, navy on transparent — light backgrounds.                   |
 | `logo-light.png` / `logo-light.webp` | Same lockup with navy recolored to soft pearl — dark backgrounds (hero, footer). |
 | `favicon-32.png`, `favicon-512.png`, `favicon-192.png`, `apple-touch-icon.png` | Emblem only (sun + hands), for browser tabs / home screen. |
 | `og-image.jpg`              | 1200×630 social-share card (logo on pearl).    |

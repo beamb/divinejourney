@@ -10,6 +10,9 @@
   <meta name="author" content="Divine Journey Funeral Arrangements">
   <meta name="theme-color" content="#23365B">
   <meta name="format-detection" content="telephone=yes">
+  <!-- Always send an origin Referer on cross-origin requests: FormSubmit
+       rejects submissions from pages opened as local files (file://). -->
+  <meta name="referrer" content="origin">
 
   <!-- GEO: Fajara, The Gambia (approx. 13.4549° N, 16.6797° W) -->
   <meta name="geo.region" content="GM">
@@ -119,19 +122,8 @@
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <div class="contact__card">
         <div class="contact__intro">
-          <picture>
-            <source srcset="assets/logo.webp" type="image/webp">
-            <img class="contact__logo" src="assets/logo.png" width="1759" height="1398" alt="">
-          </picture>
           <h2 id="contact-title">Get in Touch</h2>
           <p class="contact__subtitle">Feel free to contact us for any inquiries</p>
-          <div class="contact__direct">
-            <p>Prefer to reach us directly?</p>
-            <p>
-              <a href="tel:+220835106602">Tel. +220 83 5106602</a><br>
-              <a href="mailto:divinejourneyfa@gmail.com">divinejourneyfa@gmail.com</a>
-            </p>
-          </div>
         </div>
 
         <!-- No-JS fallback: plain mailto. JS intercepts and posts to FORM_ENDPOINT (js/main.js). -->
@@ -188,6 +180,7 @@
     <p class="footer__line">Divine Journey Funeral Arrangements, Fajara, The Gambia</p>
     <p class="footer__line"><a href="tel:+220835106602">Tel. +220 83 5106602</a></p>
     <p class="footer__line"><a href="mailto:divinejourneyfa@gmail.com">divinejourneyfa@gmail.com</a></p>
+    <p class="footer__credit">Hero photograph: <a href="https://commons.wikimedia.org/wiki/File:Makasutu_Forest,_The_Gambia_(16223036065).jpg" rel="noopener">“Makasutu Forest, The Gambia”</a> by Mark Hodson Photos, <a href="https://creativecommons.org/licenses/by/2.0" rel="noopener">CC BY 2.0</a> (downscaled for web).</p>
     <p class="footer__copy">© <span id="year">2026</span> Divine Journey Funeral Arrangements · <a href="#top">Back to top</a></p>
   </footer>
 </body>
