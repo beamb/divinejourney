@@ -50,10 +50,18 @@ Then in the GitHub repo: **Settings → Pages → Build and deployment → Branc
 Custom domain** and create the DNS records GitHub suggests (or a `CNAME` file
 in the repo root).
 
-**Placeholder URL:** `https://divinejourney.example/` is used in
-`index.html` (canonical + Open Graph), `robots.txt` and `sitemap.xml`.
-Replace it with the real domain in those three files once the domain is
-connected.
+**Custom domain: `divinejourney.gm`** — canonical/OG/JSON-LD URLs, `robots.txt`
+and `sitemap.xml` already use `https://divinejourney.gm/`, and a `CNAME` file
+in the repo root tells GitHub Pages to serve that domain. To finish connecting:
+1. At your `.gm` registrar, point the domain at GitHub Pages: an `ALIAS`/`ANAME`
+   (or CNAME flattening) to `<github-username>.github.io`, or A records to
+   GitHub Pages' IPs (185.199.108.153, 185.199.109.153, 185.199.110.153,
+   185.199.111.153). Add a `www` CNAME to `<github-username>.github.io` if you
+   want the www variant too.
+2. In the GitHub repo: Settings → Pages → Custom domain = `divinejourney.gm`
+   → tick "Enforce HTTPS".
+3. After DNS propagates, verify https://divinejourney.gm/ and submit
+   `https://divinejourney.gm/sitemap.xml` in Google Search Console.
 
 ## Contact form
 
